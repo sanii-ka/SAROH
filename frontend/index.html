@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SAROH | Harmony with Nature</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --font-sans: 'Inter', sans-serif;
+            --font-heading: 'Montserrat', sans-serif;
+            --color-accent: #D9772F;
+            --color-bg: #0d0d0d;
+            --color-text: #ffffff;
+
+            --bezier-expressive: cubic-bezier(0.16, 1, 0.3, 1);
+            --bezier-smooth: cubic-bezier(0.65, 0, 0.07, 1);
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        .bg-pattern {
+            background-color: #0d0d0d;
+            background-image: url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='16' cy='16' r='1.5' fill='%231f1f1f'/%3E%3C/svg%3E");
+        }
+
+        @media (hover: none) {
+            body {
+                cursor: auto;
+            }
+        }
+
+        .font-heading {
+            font-family: var(--font-heading);
+        }
+
+        .font-sans {
+            font-family: var(--font-sans);
+        }
+
+        .text-accent {
+            color: var(--color-accent);
+        }
+
+        .signature-font {
+            font-family: 'Brush Script MT', 'Great Vibes', 'Cedarville Cursive', cursive;
+            font-size: 2.5rem;
+            opacity: 0.8;
+        }
+
+        .eco-glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+            border-radius: 16px;
+            transition: all 0.4s var(--bezier-expressive);
+        }
+
+        .eco-glass:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes flickerOnce {
+            0% { opacity: 0; }
+            10% { opacity: 1; }
+            20% { opacity: 0.1; }
+            30% { opacity: 1; }
+            40% { opacity: 0.1; }
+            50% { opacity: 1; }
+            100% { opacity: 1; }
+        }
+
+        .glow-light-top,
+        .glow-light-bottom {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 1200px;
+            height: 180px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            animation: flickerOnce 1.5s 1.5s forwards;
+        }
+
+        .glow-light-top {
+            top: 0;
+            background: radial-gradient(ellipse at top, rgba(255, 245, 230, 0.6) 0%, transparent 70%);
+            border-top: 2px solid rgba(255, 245, 230, 0.8);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+        }
+
+        .glow-light-bottom {
+            bottom: 0;
+            background: radial-gradient(ellipse at bottom, rgba(255, 245, 230, 0.6) 0%, transparent 70%);
+            border-bottom: 2px solid rgba(255, 245, 230, 0.8);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+        }
+
+        .reveal, .reveal-left, .reveal-right, .reveal-scale {
+            opacity: 0;
+            transition: all 1s var(--bezier-expressive);
+        }
+        .reveal { transform: translateY(30px); }
+        .reveal-left { transform: translateX(-30px); }
+        .reveal-right { transform: translateX(30px); }
+        .reveal-scale { transform: scale(0.95); }
+
+        .reveal.active,
+        .reveal-left.active,
+        .reveal-right.active,
+        .reveal-scale.active {
+            opacity: 1;
+            transform: translate(0) scale(1);
+        }
+
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        #cursor-dot,
+        #cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+
+        #cursor-dot { width: 4px; height: 4px; background: white; }
+
+        #cursor-ring {
+            width: 24px; height: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: width 0.3s var(--bezier-expressive), height 0.3s var(--bezier-expressive), background 0.3s, border-color 0.3s;
+        }
+
+        #cursor-ring.hover {
+            width: 44px; height: 44px;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: transparent; backdrop-filter: blur(2px);
+        }
+
+        #preloader {
+            position: fixed; inset: 0; z-index: 10000;
+            background: #0a0a0a; display: flex; align-items: center;
+            justify-content: center; flex-direction: column;
+            transition: opacity 0.8s var(--bezier-expressive), visibility 0.8s;
+        }
+        #preloader.done { opacity: 0; visibility: hidden; }
+
+        .pl-text span {
+            display: inline-block; transform: translateY(100%);
+            opacity: 0; animation: plUp 0.8s var(--bezier-expressive) forwards;
+        }
+
+        @keyframes plUp { to { transform: translateY(0); opacity: 1; } }
+
+        .progress-bar-container { width: 150px; height: 2px; background: rgba(255, 255, 255, 0.1); margin-top: 15px; }
+        .progress-bar { height: 100%; width: 0; background: white; animation: loadBar 1.5s var(--bezier-smooth) forwards; }
+        @keyframes loadBar { 50% { width: 60%; } 100% { width: 100%; } }
+
+        .tilt { transform-style: preserve-3d; will-change: transform; transition: transform 0.3s ease-out; }
+
+        /* ========================================== */
+        /* NEW: LEADERSHIP CROSS-HOVER CSS            */
+        /* ========================================== */
+        
+        #rohan-content, #sanket-content {
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        #rohan-detailed-info, #sanket-detailed-info {
+            opacity: 0; pointer-events: none;
+            transform: translateY(20px);
+            transition: all 0.5s var(--bezier-smooth);
+        }
+
+        /* Hover LEFT (Rohan) -> Show Rohan's Details on RIGHT */
+        #leadership-grid.hover-left-active #sanket-content {
+            opacity: 0; pointer-events: none; transform: scale(0.95);
+        }
+        #leadership-grid.hover-left-active #rohan-detailed-info {
+            opacity: 1; pointer-events: auto; transform: translateY(0);
+        }
+
+        /* Hover RIGHT (Sanket) -> Show Sanket's Details on LEFT */
+        #leadership-grid.hover-right-active #rohan-content {
+            opacity: 0; pointer-events: none; transform: scale(0.95);
+        }
+        #leadership-grid.hover-right-active #sanket-detailed-info {
+            opacity: 1; pointer-events: auto; transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-white selection:text-black bg-pattern">
+
+    <div id="preloader">
+        <div class="font-heading text-2xl font-bold tracking-[0.1em] text-white pl-text flex items-center gap-2">
+            <span class="material-symbols-outlined text-3xl"><img src="logo.png" alt="SAROH Logo" class="h-8 w-auto object-contain"></span> <span>SAROH</span>
+        </div>
+        <div class="progress-bar-container"><div class="progress-bar"></div></div>
+    </div>
+
+    <div id="cursor-ring"></div>
+    <div id="cursor-dot"></div>
+
+    <nav class="fixed top-6 left-0 w-full z-50 flex justify-between items-center px-8 md:px-12 transition-transform duration-500" id="navbar">
+        <a href="index.html" class="flex items-center gap-3">
+            <img src="logo.png" alt="SAROH Logo" class="h-8 w-auto object-contain">
+            <span class="font-heading text-lg font-bold text-white tracking-widest">SAROH</span>
+        </a>
+
+        <div class="hidden md:flex items-center bg-white rounded-full p-1.5 shadow-xl">
+            <a href="#home" class="px-6 py-2 rounded-full bg-[#1A1A1A] text-white font-sans text-xs font-semibold transition-colors">Home</a>
+            <a href="#projects" class="px-6 py-2 rounded-full text-black hover:bg-gray-200 font-sans text-xs font-semibold transition-colors">Projects</a>
+            <a href="#about" class="px-6 py-2 rounded-full text-black hover:bg-gray-200 font-sans text-xs font-semibold transition-colors">About</a>
+            <a href="#cta" class="px-6 py-2 rounded-full text-black hover:bg-gray-200 font-sans text-xs font-semibold transition-colors">Contact</a>
+        </div>
+
+        <a href="#cta" data-magnetic class="bg-[#1A1A1A] border border-white/20 text-white px-8 py-3 rounded-full font-sans text-xs font-semibold hover:bg-white hover:text-black transition-colors hidden md:block">
+            Contact Us
+        </a>
+    </nav>
+
+    <main class="relative z-10 flex flex-col gap-0">
+        <section id="home" class="relative h-screen w-full overflow-hidden bg-black flex items-center">
+            <div class="absolute inset-0 z-0 w-full h-full parallax-bg">
+                <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?q=80&w=2127&auto=format&fit=crop" alt="Forest Cabin" class="w-full h-full object-cover opacity-80" />
+                <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0f0f0f]/90 via-transparent to-transparent"></div>
+            </div>
+
+            <div class="relative z-10 w-full max-w-[1400px] mx-auto px-8 md:px-12 h-full flex flex-col justify-between pt-32 pb-12">
+                <div class="flex flex-col lg:flex-row justify-between items-start gap-8 w-full mt-8">
+                    <div class="flex-1">
+                        <h1 class="font-heading text-5xl md:text-7xl lg:text-[5.5rem] font-bold text-white leading-[1.05] tracking-tight">
+                            <span class="block hero-anim opacity-0 transform translate-y-4">CRAFTING YOUR</span>
+                            <span class="block hero-anim delay-100 opacity-0 transform translate-y-4">VISION THROUGH</span>
+                            <span class="block hero-anim delay-200 opacity-0 transform translate-y-4">TIMELESS DESIGN</span>
+                            <div class="flex items-center gap-6 hero-anim delay-300 opacity-0 transform translate-y-4">
+                                <span>BY SAROH</span>
+                            </div>
+                        </h1>
+                    </div>
+
+                    <div class="eco-glass p-5 flex gap-5 w-full md:w-[420px] hero-anim delay-400 opacity-0 transform translate-y-4 hidden lg:flex border-none shadow-[0_20px_40px_rgba(0,0,0,0.8)]">
+                        <div class="flex flex-col justify-center">
+                            <h3 class="font-heading text-xs font-bold text-white tracking-widest uppercase mb-2">Our Mission</h3>
+                            <p class="font-sans text-xs text-gray-300 leading-relaxed mb-4">At SAROH, we blend innovation and functionality to create architectural spaces that inspire, endure, and elevate everyday living.</p>
+                            <a href="#philosophy" class="text-accent font-sans text-xs font-bold flex items-center gap-1 hover:text-white transition-colors">
+                                Discover <span class="material-symbols-outlined text-sm">arrow_outward</span>
+                            </a>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1542718610-a1d656d1884c?q=80&w=2070&auto=format&fit=crop" class="w-28 h-28 object-cover rounded-xl border border-white/20">
+                    </div>
+                </div>
+
+                <div class="flex flex-col lg:flex-row justify-between items-end gap-8 w-full">
+                    <div class="eco-glass p-6 w-full md:w-[320px] hero-anim delay-500 opacity-0 transform translate-y-4 hidden lg:block rounded-bl-none border-none shadow-[0_20px_40px_rgba(0,0,0,0.8)]">
+                        <p class="font-sans text-sm text-gray-200 leading-relaxed mb-4">From sketches to reality, we deliver thoughtful architecture with detail, purpose, and lasting value.</p>
+                        <a href="#projects" class="text-accent font-sans text-xs font-bold flex items-center gap-1 hover:text-white transition-colors">
+                            Learn more <span class="material-symbols-outlined text-sm">arrow_outward</span>
+                        </a>
+                    </div>
+                    <div class="eco-glass p-4 flex gap-4 items-center w-full md:w-[380px] hero-anim delay-500 opacity-0 transform translate-y-4 hidden lg:flex rounded-br-none border-none shadow-[0_20px_40px_rgba(0,0,0,0.8)]">
+                        <p class="font-sans text-sm text-gray-200 leading-relaxed">Every project we design reflects our passion for innovation and exceptional craftsmanship</p>
+                        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=2080&auto=format&fit=crop" class="w-20 h-20 object-cover rounded-xl border border-white/20">
+                    </div>
+                </div>
+
+                <div class="absolute bottom-12 left-1/2 -translate-x-1/2 z-20 hero-anim delay-500 opacity-0 transform translate-y-4">
+                    <a data-magnetic href="#projects" class="inline-block bg-white text-black font-heading font-bold text-sm uppercase tracking-widest px-10 py-4 rounded-full shadow-[0_10px_40px_rgba(255,255,255,0.2)] hover:scale-105 transition-transform">Lets Explore</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="philosophy" class="py-20 relative border-b border-white/5 bg-[#0f0f0f]/80">
+            <div class="max-w-6xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="reveal-left relative">
+                    <div class="absolute -inset-4 border border-white/10 rounded-2xl -z-10 transform -translate-x-3 translate-y-3"></div>
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2069&auto=format&fit=crop" alt="Eco Interior" class="w-full h-[380px] object-cover rounded-2xl shadow-2xl tilt" />
+                </div>
+                <div class="reveal-right flex flex-col justify-center">
+                    <h4 class="text-accent font-sans text-xs font-bold tracking-[0.2em] uppercase mb-4">The Studio</h4>
+                    <h2 class="font-heading text-4xl font-bold mb-6 leading-tight text-white">Design Philosophy</h2>
+                    <div class="p-6 rounded-xl border-l-2 border-l-accent eco-glass">
+                        <p class="font-sans text-gray-300 text-sm leading-relaxed mb-4">At SAROH, every project begins with understanding how people live, work, and connect. Through refined design, meticulous planning, and attention to detail, we craft spaces that inspire comfort, identity, and lasting value.</p>
+                        <p class="font-heading text-white italic text-base font-semibold leading-relaxed border-t border-white/10 pt-4">"Architecture should elevate everyday life while standing the test of time."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-24 relative overflow-hidden">
+            <div class="max-w-[1600px] mx-auto px-8">
+                <div class="text-center mb-16 reveal">
+                    <h4 class="text-accent font-sans text-xs font-bold tracking-[0.2em] uppercase mb-3">Portfolio</h4>
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold text-white">Featured Projects</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                    <a href="projects.html?category=interior" class="eco-glass group relative h-[340px] rounded-2xl overflow-hidden block tilt reveal">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2075&auto=format&fit=crop" alt="Interior" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent flex items-end p-6">
+                            <h3 class="font-heading text-base font-bold text-white tracking-widest uppercase">Interior</h3>
+                        </div>
+                    </a>
+                    <a href="projects.html?category=residential" class="eco-glass group relative h-[340px] rounded-2xl overflow-hidden block tilt reveal delay-100">
+                        <img src=".\assets\residential\kondhe\konde bungalow op1.2.jpg" alt="Residential" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent flex items-end p-6">
+                            <h3 class="font-heading text-base font-bold text-white tracking-widest uppercase">Residential</h3>
+                        </div>
+                    </a>
+                    <a href="projects.html?category=commercial" class="eco-glass group relative h-[340px] rounded-2xl overflow-hidden block tilt reveal delay-200">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" alt="Commercial" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent flex items-end p-6">
+                            <h3 class="font-heading text-base font-bold text-white tracking-widest uppercase">Commercial</h3>
+                        </div>
+                    </a>
+                    <a href="projects.html?category=landscape" class="eco-glass group relative h-[340px] rounded-2xl overflow-hidden block tilt reveal delay-300">
+                        <img src="https://images.unsplash.com/photo-1503803548695-c2a7b4a5b875?q=80&w=2070&auto=format&fit=crop" alt="Landscape" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent flex items-end p-6">
+                            <h3 class="font-heading text-base font-bold text-white tracking-widest uppercase">Landscape</h3>
+                        </div>
+                    </a>
+                    <a href="projects.html?category=industrial" class="eco-glass group relative h-[340px] rounded-2xl overflow-hidden block tilt reveal delay-400">
+                        <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?q=80&w=2070&auto=format&fit=crop" alt="Industrial" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent flex items-end p-6">
+                            <h3 class="font-heading text-base font-bold text-white tracking-widest uppercase">Industrial</h3>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="pt-20 pb-32 relative overflow-hidden bg-[#050505]">
+            <div class="glow-light-top"></div>
+            <div class="max-w-[1200px] mx-auto px-8 relative z-10">
+                <div class="text-center mb-16 reveal">
+                    <h4 class="text-accent font-sans text-xs font-bold tracking-[0.2em] uppercase mb-3">About Us</h4>
+                    <h2 class="font-heading text-4xl md:text-5xl font-bold text-white">Leadership</h2>
+                </div>
+
+                <div id="leadership-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 items-center w-full transition-all duration-500 relative">
+                    
+                    <div class="reveal-left relative flex flex-col items-center w-full min-h-[500px] justify-center">
+                        
+                        <div id="rohan-content" class="w-full flex flex-col items-center transition-all duration-500">
+                            <div id="rohan-img-wrapper" class="relative h-[480px] w-full max-w-[380px] mx-auto rounded-3xl overflow-hidden mb-6 tilt z-20 cursor-pointer flex-shrink-0">
+                                <img src="roh_dada.jpeg" alt="Ar. Rohan Satpute" class="w-full h-full object-cover grayscale transition-transform duration-700 hover:scale-105 hover:grayscale-0" />
+                            </div>
+                            <div class="w-full text-center">
+                                <h3 class="font-heading text-2xl font-bold tracking-wide text-white">Ar. Rohan Satpute</h3>
+                            </div>
+                        </div>
+
+                        <div id="sanket-detailed-info" class="absolute inset-0 flex flex-col justify-center items-start text-left z-10 w-full h-full pr-8">
+                            <p class="font-sans text-accent text-[10px] font-bold tracking-[0.2em] uppercase mb-2">Interior Ecology</p>
+                            <h3 class="font-heading text-4xl font-bold text-white mb-2">Ar. Sanket Sawant</h3>
+                            <p class="font-sans text-gray-400 text-[10px] tracking-widest uppercase mb-6">Head of Interior Design, SAROH</p>
+                            
+                            <hr class="w-full border-white/10 mb-6">
+                            
+                            <p class="font-sans text-gray-300 text-sm leading-relaxed mb-8">
+                                Sanket bridges the gap between the built environment and human well-being. Focusing on biophilic design, non-toxic natural finishes, and spatial psychology, he ensures every interior feels like a breathable, living extension of the natural world.
+                            </p>
+                            
+                            <div class="grid grid-cols-4 gap-4 text-center divide-x divide-white/10 w-full mb-8">
+                                <div class="flex flex-col items-center justify-center">
+                                    <span class="material-symbols-outlined text-accent text-2xl mb-2">park</span>
+                                    <h4 class="font-heading text-xl font-bold text-white">8+</h4>
+                                    <p class="font-sans text-[8px] text-gray-400 uppercase tracking-widest mt-1">Years<br>Experience</p>
+                                </div>
+                                <div class="flex flex-col items-center justify-center">
+                                    <span class="material-symbols-outlined text-accent text-2xl mb-2">edit</span>
+                                    <h4 class="font-heading text-xl font-bold text-white">30+</h4>
+                                    <p class="font-sans text-[8px] text-gray-400 uppercase tracking-widest mt-1">Projects<br>Completed</p>
+                                </div>
+                                <div class="flex flex-col items-center justify-center">
+                                    <span class="material-symbols-outlined text-accent text-2xl mb-2">emoji_events</span>
+                                    <h4 class="font-heading text-xl font-bold text-white">10+</h4>
+                                    <p class="font-sans text-[8px] text-gray-400 uppercase tracking-widest mt-1">Awards &<br>Honors</p>
+                                </div>
+                                <div class="flex flex-col items-center justify-center">
+                                    <span class="material-symbols-outlined text-accent text-2xl mb-2">groups</span>
+                                    <h4 class="font-heading text-xl font-bold text-white">70+</h4>
+                                    <p class="font-sans text-[8px] text-gray-400 uppercase tracking-widest mt-1">Happy<br>Clients</p>
+                                </div>
+                            </div>
+
+                            <hr class="w-full border-white/10 mb-6">
+                            <p class="signature-font text-accent">Sanket Sawant</p>
+                        </div>
+                    </div>
+
+                    <div class="reveal-right relative flex flex-col items-center w-full min-h-[500px] justify-center">
+                        
+                        <div id="sanket-content" class="w-full flex flex-col items-center transition-all duration-500">
+                            <div id="sanket-img-wrapper" class="relative h-[480px] w-full max-w-[380px] mx-auto rounded-3xl overflow-hidden mb-6 tilt z-20 cursor-pointer flex-shrink-0">
+                                <img src="sanku_dada.png" alt="Ar. Sanket Sawant" class="w-full h-full object-cover grayscale transition-transform duration-700 hover:scale-105 hover:grayscale-0" />
+                            </div>
+                            <div class="w-full text-center">
+                                <h3 class="font-heading text-2xl font-bold tracking-wide text-white">Ar. Sanket Sawant</h3>
+                            </div>
+                        </div>
+
+                        <div id="rohan-detailed-info" class="absolute inset-0 flex flex-col justify-center items-start text-left z-10 w-full h-full pl-8">
+                            <p class="font-sans text-accent text-[10px] font-bold tracking-[0.2em] uppercase mb-2">Lead Architect</p>
+                            <h3 class="font-heading text-4xl font-bold text-white mb-2">Ar. Rohan Satpute</h3>
+                            <p class="font-sans text-gray-400 text-[10px] tracking-widest uppercase mb-6">Principal Architect, SAROH</p>
+                            
+                            <hr class="w-full border-white/10 mb-6">
+                            
+                            <p class="font-sans text-gray-300 text-sm leading-relaxed mb-8">
+                                Rohan leads SAROH with a vision to create architecture that is thoughtful, contextual, and timeless. With over a decade of experience, he brings a deep understanding of passive solar design, sustainable timber framing, and the relationship between space and people.
+                            </p>
+                            
+                            <div class="grid grid-cols-4 gap-4 text-center divide-x divide-white/10 w-full mb-8">
+                                <div class="flex flex-col items-center justify-center">
+                                    <span class="material-symbols-outlined text-accent text-2xl mb-2">architecture</span>
+                                    <h4 class="font-heading text-xl font-bold text-white">12+</h4>
+                                    <p class="font-sans text-[8px] text-gray-400 uppercase tracking-widest mt-1">Years<br>Experience</p>
+                                </div>
+                                <div class="flex flex-col items-center justify-center">
+                                    <span class="material-symbols-outlined text-accent text-2xl mb-2">domain</span>
+                                    <h4 class="font-heading text-xl font-bold text-white">50+</h4>
+                                    <p class="font-sans text-[8px] text-gray-400 uppercase tracking-widest mt-1">Projects<br>Completed</p>
+                                </div>
+                                <div class="flex flex-col items-center justify-center">
+                                    <span class="material-symbols-outlined text-accent text-2xl mb-2">military_tech</span>
+                                    <h4 class="font-heading text-xl font-bold text-white">15+</h4>
+                                    <p class="font-sans text-[8px] text-gray-400 uppercase tracking-widest mt-1">Awards &<br>Honors</p>
+                                </div>
+                                <div class="flex flex-col items-center justify-center">
+                                    <span class="material-symbols-outlined text-accent text-2xl mb-2">groups</span>
+                                    <h4 class="font-heading text-xl font-bold text-white">100+</h4>
+                                    <p class="font-sans text-[8px] text-gray-400 uppercase tracking-widest mt-1">Happy<br>Clients</p>
+                                </div>
+                            </div>
+
+                            <hr class="w-full border-white/10 mb-6">
+                            <p class="signature-font text-accent">Rohan Satpute</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="glow-light-bottom"></div>
+        </section>
+
+        <section id="cta" class="py-24 relative overflow-hidden bg-black border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div class="reveal-left">
+                        <h2 class="font-heading text-5xl md:text-6xl font-bold text-white mb-6">Start Your <span class="italic font-light text-gray-400">Journey.</span></h2>
+                        <p class="font-sans text-gray-400 text-base mb-10 max-w-md leading-relaxed">
+                            Ready to build a home that respects the earth? Reach out to discuss your plot, vision, and sustainability goals.
+                        </p>
+
+                        <div class="space-y-8">
+                            <div class="flex items-center gap-5">
+                                <div class="w-12 h-12 eco-glass rounded-full flex justify-center items-center">
+                                    <span class="material-symbols-outlined text-accent text-xl">location_on</span>
+                                </div>
+                                <div>
+                                    <p class="font-sans font-semibold text-white text-sm">22 Forest Grove, PNW</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-5">
+                                <div class="w-12 h-12 eco-glass rounded-full flex justify-center items-center">
+                                    <span class="material-symbols-outlined text-accent text-xl">mail</span>
+                                </div>
+                                <div>
+                                    <p class="font-sans font-semibold text-white text-sm">hello@ecohavenbuilders.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal-right">
+                        <form id="contactForm" class="eco-glass p-10 rounded-3xl space-y-6">
+                            <div class="relative group">
+                                <input type="text" id="name" class="w-full bg-[#111] border border-white/10 rounded-xl px-5 py-4 focus:ring-0 focus:border-accent text-white font-sans text-sm transition-colors" placeholder="Full Name" required>
+                            </div>
+                            <div class="relative group">
+                                <input type="email" id="email" class="w-full bg-[#111] border border-white/10 rounded-xl px-5 py-4 focus:ring-0 focus:border-accent text-white font-sans text-sm transition-colors" placeholder="Email Address" required>
+                            </div>
+                            <div class="relative group">
+                                <input type="tel" id="phone" class="w-full bg-[#111] border border-white/10 rounded-xl px-5 py-4 focus:ring-0 focus:border-accent text-white font-sans text-sm transition-colors" placeholder="Phone Number" required>
+                            </div>
+                            <div class="relative group">
+                                <textarea id="message" rows="4" class="w-full bg-[#111] border border-white/10 rounded-xl px-5 py-4 focus:ring-0 focus:border-accent text-white font-sans text-sm transition-colors resize-none" placeholder="Tell us about your land or vision" required></textarea>
+                            </div>
+                            <button type="submit" data-magnetic class="w-full py-4 text-center font-heading text-sm font-bold uppercase tracking-[0.15em] bg-white text-black hover:bg-accent hover:text-white transition-colors duration-300 rounded-xl shadow-lg">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-white/5 bg-[#050505] py-10 relative z-10">
+        <div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="md:col-span-2">
+                <div class="flex items-center gap-3 mb-4">
+                    <img src="logo.png" alt="SAROH Logo" class="h-8 w-auto object-contain grayscale opacity-80">
+                    <span class="font-heading text-lg font-bold text-white tracking-widest">SAROH</span>
+                </div>
+                <p class="font-sans text-gray-500 max-w-sm text-xs leading-relaxed">
+                    Building custom cottages nested in the serenity of eco-friendly environments.
+                </p>
+            </div>
+
+            <div class="space-y-2">
+                <h6 class="font-sans text-accent text-[10px] font-bold tracking-[0.2em] uppercase mb-3">Explore</h6>
+                <a href="#projects" class="block font-sans text-xs text-gray-400 hover:text-white transition-colors">Projects</a>
+                <a href="#about" class="block font-sans text-xs text-gray-400 hover:text-white transition-colors">About Us</a>
+            </div>
+
+            <div class="space-y-2">
+                <h6 class="font-sans text-accent text-[10px] font-bold tracking-[0.2em] uppercase mb-3">Connect</h6>
+                <a href="https://www.instagram.com/saroh_architects/?hl=en" target="_blank" class="block font-sans text-xs text-gray-400 hover:text-white transition-colors">Instagram</a>
+                <a href="https://linkedin.com/company/your_company" target="_blank" class="block font-sans text-xs text-gray-400 hover:text-white transition-colors">LinkedIn</a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-8 mt-10 pt-6 border-t border-white/5 flex justify-between items-center">
+            <p class="font-sans text-[10px] text-gray-600 tracking-widest uppercase">© 2024 SAROH.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Preloader
+            setTimeout(() => {
+                const preloader = document.getElementById('preloader');
+                preloader.classList.add('done');
+                setTimeout(() => preloader.remove(), 800);
+
+                const heroAnims = document.querySelectorAll('.hero-anim');
+                heroAnims.forEach((el, index) => {
+                    setTimeout(() => {
+                        el.classList.add('opacity-100', 'translate-y-0');
+                        el.classList.remove('opacity-0', 'translate-y-4');
+                    }, 500 + (index * 150));
+                });
+            }, 1500);
+
+            // Custom Cursor
+            const cursorDot = document.getElementById('cursor-dot');
+            const cursorRing = document.getElementById('cursor-ring');
+            let mouseX = 0, mouseY = 0;
+            let ringX = 0, ringY = 0;
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+            });
+
+            const renderCursor = () => {
+                ringX += (mouseX - ringX) * 0.2;
+                ringY += (mouseY - ringY) * 0.2;
+                cursorRing.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+                requestAnimationFrame(renderCursor);
+            };
+            requestAnimationFrame(renderCursor);
+
+            // Attach hover effects dynamically
+            document.body.addEventListener('mouseenter', (e) => {
+                if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON' || e.target.closest('.cursor-pointer')) {
+                    cursorRing.classList.add('hover');
+                }
+            }, true);
+            document.body.addEventListener('mouseleave', (e) => {
+                if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON' || e.target.closest('.cursor-pointer')) {
+                    cursorRing.classList.remove('hover');
+                }
+            }, true);
+
+            // Magnetic Buttons
+            const magneticBtns = document.querySelectorAll('[data-magnetic]');
+            magneticBtns.forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'translate(0px, 0px)';
+                });
+            });
+
+            // Parallax
+            window.addEventListener('scroll', () => {
+                const scrolled = window.scrollY;
+                const bg = document.querySelector('.parallax-bg');
+                if (bg && scrolled < window.innerHeight) {
+                    bg.style.transform = `translateY(${scrolled * 0.4}px)`;
+                }
+            });
+
+            // Scroll Reveal
+            const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // Tilt Effect
+            document.body.addEventListener('mousemove', (e) => {
+                const tiltTarget = e.target.closest('.tilt');
+                if (!tiltTarget) return;
+                const rect = tiltTarget.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -6;
+                const rotateY = ((x - centerX) / centerX) * 6;
+                tiltTarget.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+            document.body.addEventListener('mouseout', (e) => {
+                const tiltTarget = e.target.closest('.tilt');
+                if (!tiltTarget) return;
+                tiltTarget.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+            });
+
+            // ==========================================
+            // NEW: LEADERSHIP CROSS-HOVER JAVASCRIPT
+            // ==========================================
+            const rohanImg = document.getElementById('rohan-img-wrapper');
+            const sanketImg = document.getElementById('sanket-img-wrapper');
+            const leadershipGrid = document.getElementById('leadership-grid');
+
+            if (rohanImg && sanketImg && leadershipGrid) {
+                rohanImg.addEventListener('mouseenter', () => leadershipGrid.classList.add('hover-left-active'));
+                rohanImg.addEventListener('mouseleave', () => leadershipGrid.classList.remove('hover-left-active'));
+
+                sanketImg.addEventListener('mouseenter', () => leadershipGrid.classList.add('hover-right-active'));
+                sanketImg.addEventListener('mouseleave', () => leadershipGrid.classList.remove('hover-right-active'));
+            }
+
+            // ==========================================
+            // CONTACT FORM SUBMISSION LOGIC
+            // ==========================================
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', async (e) => {
+                    e.preventDefault(); 
+
+                    const submitBtn = contactForm.querySelector('button[type="submit"]');
+                    const originalBtnText = submitBtn.innerText;
+                    submitBtn.innerText = 'Sending...';
+                    submitBtn.style.opacity = '0.7';
+                    submitBtn.disabled = true;
+
+                    const formData = {
+                        name: document.getElementById('name').value,
+                        email: document.getElementById('email').value,
+                        phone: document.getElementById('phone').value,
+                        message: document.getElementById('message').value
+                    };
+
+                    try {
+                        const response = await fetch('http://localhost:3000/api/contact', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(formData)
+                        });
+
+                        const result = await response.json();
+
+                        if (response.ok) {
+                            submitBtn.innerText = 'Message Sent ✓';
+                            submitBtn.classList.replace('bg-white', 'bg-green-500');
+                            submitBtn.classList.replace('text-black', 'text-white');
+                            contactForm.reset();
+
+                            setTimeout(() => {
+                                submitBtn.innerText = originalBtnText;
+                                submitBtn.classList.replace('bg-green-500', 'bg-white');
+                                submitBtn.classList.replace('text-white', 'text-black');
+                                submitBtn.style.opacity = '1';
+                                submitBtn.disabled = false;
+                            }, 4000);
+                        } else {
+                            alert(result.error || 'Something went wrong. Please try again.');
+                            submitBtn.innerText = originalBtnText;
+                            submitBtn.style.opacity = '1';
+                            submitBtn.disabled = false;
+                        }
+                    } catch (error) {
+                        alert('Network error. Please make sure the server is running.');
+                        console.error('Submission Error:', error);
+                        submitBtn.innerText = originalBtnText;
+                        submitBtn.style.opacity = '1';
+                        submitBtn.disabled = false;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

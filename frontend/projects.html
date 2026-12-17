@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SAROH | Projects</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+    /* Add the same root, body, bg-pattern, and eco-glass styles here to keep design consistent */
+    :root {
+        --font-sans: 'Inter', sans-serif;
+        --font-heading: 'Montserrat', sans-serif;
+        --color-accent: #D9772F;
+        --color-bg: #0d0d0d; 
+        --color-text: #ffffff; 
+        --bezier-expressive: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    body { font-family: var(--font-sans); background-color: var(--color-bg); color: var(--color-text); overflow-x: hidden; cursor: none; }
+    .bg-pattern { background-color: #0d0d0d; background-image: url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='16' cy='16' r='1.5' fill='%231f1f1f'/%3E%3C/svg%3E"); }
+    .font-heading { font-family: var(--font-heading); }
+    .font-sans { font-family: var(--font-sans); }
+    .text-accent { color: var(--color-accent); }
+    .eco-glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5); border-radius: 16px; transition: all 0.4s var(--bezier-expressive); }
+    .eco-glass:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.3); }
+    .tilt { transform-style: preserve-3d; will-change: transform; transition: transform 0.3s ease-out; }
+    
+    #cursor-dot, #cursor-ring { position: fixed; top: 0; left: 0; border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); }
+    #cursor-dot { width: 4px; height: 4px; background: white; }
+    #cursor-ring { width: 24px; height: 24px; border: 1px solid rgba(255,255,255,0.6); transition: width 0.3s var(--bezier-expressive), height 0.3s var(--bezier-expressive), background 0.3s, border-color 0.3s; }
+    #cursor-ring.hover { width: 44px; height: 44px; background: rgba(255,255,255,0.15); border-color: transparent; backdrop-filter: blur(2px); }
+</style>
+</head>
+<body class="antialiased selection:bg-white selection:text-black bg-pattern pt-32 pb-24">
+
+<div id="cursor-ring"></div>
+<div id="cursor-dot"></div>
+
+<nav class="fixed top-6 left-0 w-full z-50 flex justify-between items-center px-8 md:px-12">
+    <!-- Logo updated here -->
+    <a href="index.html" class="flex items-center gap-3">
+        <img src="logo.png" alt="SAROH Logo" class="h-8 w-auto object-contain">
+        <span class="font-heading text-lg font-bold text-white tracking-widest">SAROH</span>
+    </a>
+    <a href="index.html" class="bg-[#1A1A1A] border border-white/20 text-white px-8 py-3 rounded-full font-sans text-xs font-semibold hover:bg-white hover:text-black transition-colors">
+        Back Home
+    </a>
+</nav>
+
+<main class="max-w-7xl mx-auto px-8">
+    <div class="flex justify-between items-center mb-10">
+        <div>
+            <h4 class="text-accent font-sans text-xs font-bold tracking-[0.2em] uppercase mb-2">Portfolio</h4>
+            <h2 class="font-heading text-4xl md:text-5xl font-bold text-white capitalize" id="page-title">Category</h2>
+        </div>
+        <a href="index.html#projects" class="flex items-center gap-2 font-sans text-xs font-semibold text-gray-400 hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-sm">arrow_back</span> Categories
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="project-grid-container">
+    </div>
+</main>
+
+<script>
+// Same Project Data Setup
+const projectsData = {
+    interior: [
+        { title: 'Aja Cafe', location: 'Tokyo, Japan', img: 'assets/interior/Aja Cafe/aja-1.jpeg' },
+        { title: 'CA Office', location: 'Kyoto, Japan', img: 'assets/interior/CA/CA-1.jpg' },
+        { title: 'Wada Interior', location: 'Kyoto, Japan', img: 'assets/interior/wada interior/wada1.png' },
+        { title: 'Homeland', location: 'Kyoto, Japan', img: 'assets/interior/Homeland/Home-1.jpg' },
+        { title: 'Mumbai', location: 'Kyoto, Japan', img: 'assets/interior/MUMBAI/mumbai_1.jpg' },
+        { title: 'YN', location: 'Kyoto, Japan', img: 'assets/interior/YN/YN-1.png'},
+        { title: 'Laminate Store', location: 'Kyoto, Japan', img: 'assets/interior/Laminate store/sajjan 1.png' },
+        { title: 'Konde', location: 'Kyoto, Japan', img: 'assets/interior/konde/of-1.png' },
+        { title: 'KAKD', location: 'Kyoto, Japan', img: 'assets/interior/KAKD/KAKD-1.jpg' }
+    ],
+    residential: [
+        { title: 'The A-Frame', location: 'Kondhe', img: 'assets/residential/kondhe/konde bungalow op1.2.jpg' },
+        { title: 'Timber House', location: 'Portland, USA', img: 'assets/residential/mahabaleshwar/bhose 2.png' }
+    ],
+    commercial: [
+        { title: 'Glass Cabin Hub', location: 'Seattle, USA', img: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=2080&auto=format&fit=crop' }
+    ],
+    landscape: [
+        { title: 'Lake Retreat', location: 'Banff, Canada', img: 'https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=2070&auto=format&fit=crop' }
+    ],
+    industrial: [
+        { title: 'Solar Hub', location: 'Nevada Desert, USA', img: 'https://images.unsplash.com/photo-1505691938895-1758d7feb511?q=80&w=2070&auto=format&fit=crop' }
+    ]
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+    // 1. Get Category from URL (e.g. ?category=interior)
+    const urlParams = new URLSearchParams(window.location.search);
+    const category = urlParams.get('category') || 'interior'; // default to interior if missing
+    
+    // 2. Set Page Title
+    document.getElementById('page-title').textContent = category;
+
+    // 3. Render Grid
+    const projectGrid = document.getElementById('project-grid-container');
+    const items = projectsData[category] || [];
+    
+    if (items.length === 0) {
+        projectGrid.innerHTML = `<p class="text-white">No projects found for this category.</p>`;
+    } else {
+        items.forEach((p, index) => {
+            const anchor = document.createElement('a');
+            anchor.href = `project-detail.html?category=${category}&id=${index}`;
+            anchor.className = "eco-glass relative h-[300px] rounded-xl overflow-hidden cursor-pointer group tilt block";
+            anchor.innerHTML = `
+                <img src="${p.img}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-400">
+                    <div class="flex justify-between items-end w-full">
+                        <div>
+                            <h3 class="font-heading text-xl font-bold text-white mb-2">${p.title}</h3>
+                            <p class="font-sans text-accent text-xs font-semibold tracking-widest uppercase flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[14px]">location_on</span> ${p.location}
+                            </p>
+                        </div>
+                        <span class="font-heading text-3xl font-black text-white/20">0${index + 1}</span>
+                    </div>
+                </div>
+            `;
+            projectGrid.appendChild(anchor);
+        });
+    }
+
+    // Custom Cursor Logic
+    const cursorDot = document.getElementById('cursor-dot');
+    const cursorRing = document.getElementById('cursor-ring');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+    window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX; mouseY = e.clientY;
+        cursorDot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+    });
+    const renderCursor = () => {
+        ringX += (mouseX - ringX) * 0.2; ringY += (mouseY - ringY) * 0.2;
+        cursorRing.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+        requestAnimationFrame(renderCursor);
+    };
+    requestAnimationFrame(renderCursor);
+});
+</script>
+</body>
+</html>
